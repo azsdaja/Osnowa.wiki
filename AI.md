@@ -1,6 +1,6 @@
-If you need to use your own AI you just need to implement `IAIActionResolver` and bind your class to this type in `GameGlobalsInstaller` (more about dependency injection [here](https://github.com/azsdaja/Osnowa/blob/master/Docs/DI.md)).
+If you need to use your own AI you just need to implement `IAIActionResolver` and bind your class to this type in `GameGlobalsInstaller` (more about dependency injection [**here**](https://github.com/azsdaja/Osnowa/wiki/Dependency-injection)).
 
-Osnowa uses utility-based AI configured via assets (ScriptableObjects). You can find them in Assets/GameAssets/AI folder.
+Osnowa uses utility-based AI configured via assets (`ScriptableObject`s). You can find them in Assets/GameAssets/AI folder.
 
 # Activities, Skills, Conditions and utility evaluation
 Activity is an object representing a task that an actor is occupied with at the moment. Each time a turn is given to an actor, it uses his current activity to generate a `GameAction` that the actor will perform. Some activities can consist of others. For example `RoamActivityCreator` will create a `SequenceActivity` which consists of `WaitActivity`s (just standing in place) and `GoToActivity`s (navigating the actor to random places in his vicinity).
