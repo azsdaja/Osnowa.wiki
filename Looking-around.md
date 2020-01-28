@@ -29,7 +29,8 @@ What happens behind the scenes? You can see **MapGenerator** has dependent objec
     Rocks are also generated as "plants" and the effect is fine :)
     * **WalkabilityMap**. It just assigns 1 walkability for ground positions and 0 for non-ground positions. It doesn't matter much because later the walkability will be recalculated basing on tiles. But you can modify the code to assign non-binary walkability, which can be useful for further stages. If you have varying walkability, you can for example create twisty roads by running SpatialAStar algorithm by `Pathfinder` class.
     * **BuildingMap**. It's work in progress. It's meant to generate some buildings around the map and place their tiles on it.
-More about how tilemaps work in Osnowa [here](https://github.com/azsdaja/Osnowa/edit/PreparingDocs/Docs/Tiles.md).
+
+More about how tilemaps work in Osnowa [**here**](https://github.com/azsdaja/Osnowa/wiki/Tiles).
     
 <img src="https://github.com/azsdaja/Osnowa/raw/master/Docs/LookingAround/Screenshot_5.png"/>
     
@@ -60,17 +61,18 @@ Have a look at **Player** object that should be at the top. It has EntityViewBeh
 <img src="https://github.com/azsdaja/Osnowa/raw/master/Docs/LookingAround/Screenshot_10.png"/>
 
 In Unity inspector you can see all Entitas components attached to the player. Here is a description of some of them:
-        * Energy is used by Osnowa to give initiative (a turn) to entities. Basically, if an entity has more than 1.0 energy, it will be able to perform an action. Each action costs some energy, typically 1.0. After all entities capable of making actions have performed their turns, their Energy grows by EnergyGainPerSegment value (typically 1.0).
-        * PlayerControlled tells Osnowa that given entity is controlled by the player. If you take it from the player, it's entity will act on its own. If you assign it to other entity, you will control it.
-        * View component is a gate to entity's Unity representation which was described in c.
-        * Vision defines how far tha entity can see. If you change it for the player entity, it will affect your field of view. There is also EntitiesNoticed — a list of entities seen by the component holder.
-        * Skills tells the AI system what kinds of activities can the entity perform if it's not controlled by the player. More about AI [here].
-        * Integrity is like health. If Integrity is less than MaxIntegrity, a health bar will appear above the entity. If it reaches 0, the entity will be destroyed. It's not called Health because it can also be used for entites like items.
-        * EntityHolder (work in progress) - used when an entity picks up another entity.
-        * Recipee - the name of the recipee used to create the entity. More about recipees [here].
-        * Team (work in progress) - entities having different teams may be hostile for each other.
-        * Inventory (work in progress)
-        * BlockingPosition - when an entity has this component and is moved in any way, it shouldn't occupy a position where there is already another entity with BlockingPosition.
+* Energy is used by Osnowa to give initiative (a turn) to entities. Basically, if an entity has more than 1.0 energy, it will be able to perform an action. Each action costs some energy, typically 1.0. After all entities capable of making actions have performed their turns, their Energy grows by EnergyGainPerSegment value (typically 1.0).
+* PlayerControlled tells Osnowa that given entity is controlled by the player. If you take it from the player, it's entity will act on its own. If you assign it to other entity, you will control it.
+* View component is a gate to entity's Unity representation which was described in c.
+* Vision defines how far tha entity can see. If you change it for the player entity, it will affect your field of view. There is also EntitiesNoticed — a list of entities seen by the component holder.
+* Skills tell the AI system what kinds of activities can the entity perform if it's not controlled by the player. More about AI [**here**](https://github.com/azsdaja/Osnowa/wiki/AI).
+* Integrity is like health. If Integrity is less than MaxIntegrity, a health bar will appear above the entity. If it reaches 0, the entity will be destroyed. It's not called Health because it can also be used for entites like items.
+* EntityHolder (work in progress) - used when an entity picks up another entity.
+* Recipee - the name of the recipee used to create the entity. More about entity generation soon.
+* Team (work in progress) - entities having different teams may be hostile for each other.
+* Inventory (work in progress)
+* BlockingPosition - when an entity has this component and is moved in any way, it shouldn't occupy a position where there is already another entity with BlockingPosition.
+
 ### 6. If you still haven't moved your character around, do it now with arrows or numpad. 
 * Notice that your field of view changes. High tiles like trees transform themselves to shorter variants if you come closer. Other entites disappear if they are no longer on visible positions. All of that is managed by TilePresenter using field of view calculated by BasicFovCalculator.
 * If you try to step on trees, rocks or water, you character just bumps. This animation is using Unity's animation components. From code point of view, when you have an entity (`GameEntity`), you can use its `ViewComponent` which has `IViewController` interface implemented by `EntityViewBehaviour` in Unity as a gateway for affect the presentation part of the entity, for example to play an animation.
