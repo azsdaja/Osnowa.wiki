@@ -13,12 +13,12 @@ You can almost an empty scene, just with a little tilemap shown just for
 ### 2. Run the game from Unity.
 Now **GameScreensInitializer** enables the **NewGameScreen** with the initial menu. The latter object contains **MapGenerator**.
 
-<img src="LookingAround/Screenshot_2.png" width=80%/>
+<img src="https://github.com/azsdaja/Osnowa/raw/master/Docs/LookingAround/Screenshot_2.png" width=80%/>
 
 ### 3. Generate a map, play around with different seeds. 
 In WorldGeneratorConfig asset you can modify the map size. Values that make most sense are between 100 and 1000. Frankly, the framework has been tested with square maps, but you can always try with rectangular ones.
 
-<img src="LookingAround/Screenshot_4.png" width=80%/>
+<img src="https://github.com/azsdaja/Osnowa/raw/master/Docs/LookingAround/Screenshot_4.png" width=80%/>
 
 What happens behind the scenes? You can see **MapGenerator** has dependent objects that are responsible for each step of map generation. The generators are run in given order. Each of them uses `ValueMap` object which basically is a wrapper around a two-dimensional `float` array, usually using value between 0.0 and 1.0. The generators use some data from `ValueMap`s from previous stages to fill their own `ValueMap`s. `ValueMap`s are used only for map generation process. The meaningful data from them is then moved to other classes that Osnowa is using in runtime. Here they maps in creation order:
  - **HeightMap**. It uses Perlin noise to create a sensible height map. You can play around with InitialHeightIngredientConfig and change the parameters. ValueToColor gradient let you modify the color depending on height. It calculates the value of `SeaLevel` in `IExampleContext` based on the land ratio defined in the config.
@@ -33,11 +33,11 @@ What happens behind the scenes? You can see **MapGenerator** has dependent objec
     * **BuildingMap**. It's work in progress. It's meant to generate some buildings around the map and place their tiles on it.
 More about how tilemaps work in Osnowa [here](https://github.com/azsdaja/Osnowa/edit/PreparingDocs/Docs/Tiles.md).
     
-<img src="LookingAround/Screenshot_5.png"/>
+<img src="https://github.com/azsdaja/Osnowa/raw/master/Docs/LookingAround/Screenshot_5.png"/>
     
 ### 4. Start the game. After a while you can see the generated world together with your character. Again, it's good to understand what just happened.
 
-<img src="LookingAround/Screenshot_6.png"/>
+<img src="https://github.com/azsdaja/Osnowa/raw/master/Docs/LookingAround/Screenshot_6.png"/>
 
 * WorldActorFiller class was used to populate the world with the player and other actors. More about entity generation will be added to the docs soon.
 * TilemapGenerator used `TileMatricesByLayer` object in `OsnowaContext` filled by the map generators to create and present actual Unity tiles. 
@@ -45,21 +45,21 @@ More about how tilemaps work in Osnowa [here](https://github.com/azsdaja/Osnowa/
 
 ### 5. Here's an explanation of some game elements you can see:
 
-<img src="LookingAround/Screenshot_7.png"/>
+<img src="https://github.com/azsdaja/Osnowa/raw/master/Docs/LookingAround/Screenshot_7.png"/>
 
 * The UI is mostly a stub. It's using old good Unity UI objects and components. Have a look at game objects being children of Player UI (for example SideBar) to find out how it's organised and how they interact with each other.
 * The **GameGrid** object contains Unity **Tilemaps** — one for each layer. Layers are sorted basing on their OrderInLayer properties. Basically, **Water** tilemap is on the bottom and the tilemaps following it are more and more on the top. You can open Tile Palette window in Unity and use Select cursor in order to check what exact tiles are placed on given positions ("Focus on" select button can be helpful). You can even draw tiles if you create a tile palette, but keep in mind that walkability and light-passing properties of positions won't be automatically updated afterwards.
 
-<img src="LookingAround/Screenshot_8.png"/>
+<img src="https://github.com/azsdaja/Osnowa/raw/master/Docs/LookingAround/Screenshot_8.png"/>
 
 * **GameGrid** also contains **Entities**, which is a root of all GameObjects represeting entities in the game. 
 
-<img src="LookingAround/Screenshot_9.png"/>
+<img src="https://github.com/azsdaja/Osnowa/raw/master/Docs/LookingAround/Screenshot_9.png"/>
 
 Have a look at **Player** object that should be at the top. It has EntityViewBehaviour and `EntityUiPresenter` components which are used for managing the Unity side of the entity. It also has **Visuals** child object which is used for displaying actor's sprite (**Body**) and UI.
 * There is also a **Game** object collecting **Entity_number** objects that represent Entitas side of the entities. Click at Entity_0 which is the player entity (you can also just click the player with left mouse button in the Game window). 
 
-<img src="LookingAround/Screenshot_10.png"/>
+<img src="https://github.com/azsdaja/Osnowa/raw/master/Docs/LookingAround/Screenshot_10.png"/>
 
 In Unity inspector you can see all Entitas components attached to the player. Here is a description of some of them:
         * Energy is used by Osnowa to give initiative (a turn) to entities. Basically, if an entity has more than 1.0 energy, it will be able to perform an action. Each action costs some energy, typically 1.0. After all entities capable of making actions have performed their turns, their Energy grows by EnergyGainPerSegment value (typically 1.0).
@@ -78,7 +78,7 @@ In Unity inspector you can see all Entitas components attached to the player. He
 * If you try to step on trees, rocks or water, you character just bumps. This animation is using Unity's animation components. From code point of view, when you have an entity (`GameEntity`), you can use its `ViewComponent` which has `IViewController` interface implemented by `EntityViewBehaviour` in Unity as a gateway for affect the presentation part of the entity, for example to play an animation.
 * spada nakarmienie, działają systemy — wytłumacz jak i napisz obok w skrócie jak działa Entitas.
 * Try to attack another actor (just try to walk on it).  
-<img src="LookingAround/Screenshot_11.png"/>  
+<img src="https://github.com/azsdaja/Osnowa/raw/master/Docs/LookingAround/Screenshot_11.png"/>  
 
 A few things happened now (all caused by calling `AttackAction.Execute()`):  
 * The target received damage. Technically it was given a `ReceiveDamageComponent` which got picked by `ReceiveDamageSystem`.
