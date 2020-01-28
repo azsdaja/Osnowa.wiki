@@ -1,6 +1,4 @@
-# Tiles
-
-The tilemap is stored on Osnowa side in two-dimensional arrays, one per each layer:
+The tilemap is stored on Osnowa side in multiple two-dimensional arrays, one per each layer:
 ``` csharp
 public interface IOsnowaContext
 {
