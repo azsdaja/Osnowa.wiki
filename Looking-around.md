@@ -85,7 +85,7 @@ A few things happened now (all caused by calling `AttackAction.Execute()`):
 
 # Final note about turn management
 
-Turn management in Osnowa is based on "energy" concept like in ADOM. 
+Turn management in Osnowa is based on "energy" concept like in ADOM, explained well in [Robert Nyström's article](http://journal.stuffwithstuff.com/2014/07/15/a-turn-based-game-loop/). 
 
 In short, entities may have Energy component which indicates their current energy and energy gain per turn (or “segment”). An entity with more than 1.0 energy can perform an action that consumes some of it (usually exactly 1.0 which means one typical turn). Then they have to wait unless they regain their energy again.
 
