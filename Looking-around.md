@@ -1,5 +1,3 @@
-# Looking around
-
 This tutorial assumes basic knowledge of Unity engine and editor. You can follow it to get familiar with basic concepts of Osnowa, its code and the template game. It should make it easier for you to try your own modifications to the assets and code.
 
 Notation:
