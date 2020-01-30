@@ -1,4 +1,4 @@
-If you need to use your own AI you just need to implement `IAIActionResolver` and bind your class to this type in `GameGlobalsInstaller` (more about dependency injection [**here**](https://github.com/azsdaja/Osnowa/wiki/Dependency-injection)).
+If you need to use your own AI you just need to implement `IAIActionResolver` and bind your class to this type in `GameGlobalsInstaller` ([**more about dependency injection here**](https://github.com/azsdaja/Osnowa/wiki/Dependency-injection)).
 
 Osnowa uses utility-based AI configured via assets (`ScriptableObject`s). You can find them in Assets/GameAssets/AI folder.
 
