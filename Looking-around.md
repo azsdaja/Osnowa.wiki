@@ -27,10 +27,10 @@ What happens behind the scenes? You can see **MapGenerator** has dependent objec
     - then for a few iterations a score is calculated for each plant; if it's less than its `ScoreToDie` value, the plant dies, optionally leaving another plant in its place; if it's more than `ScoreToSpreadSeeds`, duplicates of the plant are spread around its vicinity,
     - the score of each plant can be affected be several factors configured in its asset: soil type, height, amount of other plants in vicinity
     Rocks are also generated as "plants" and the effect is fine :)
-    * **WalkabilityMap**. It just assigns 1 walkability for ground positions and 0 for non-ground positions. It doesn't matter much because later the walkability will be recalculated basing on tiles. But you can modify the code to assign non-binary walkability, which can be useful for further stages. If you have varying walkability, you can for example create twisty roads by running SpatialAStar algorithm by `Pathfinder` class.
-    * **BuildingMap**. It's work in progress. It's meant to generate some buildings around the map and place their tiles on it.
+ - **WalkabilityMap**. It just assigns 1 walkability for ground positions and 0 for non-ground positions. It doesn't matter much because later the walkability will be recalculated basing on tiles. But you can modify the code to assign non-binary walkability, which can be useful for further stages. If you have varying walkability, you can for example create twisty roads by running SpatialAStar algorithm by `Pathfinder` class.
+ - **BuildingMap**. It's work in progress. It's meant to generate some buildings around the map and place their tiles on it.
 
-More about how tilemaps work in Osnowa [**here**](https://github.com/azsdaja/Osnowa/wiki/Tiles).
+[**More about how tilemaps work in Osnowa here**](https://github.com/azsdaja/Osnowa/wiki/Tiles).
     
 <img src="https://github.com/azsdaja/Osnowa/raw/master/Docs/LookingAround/Screenshot_5.png"/>
     
@@ -51,14 +51,16 @@ More about how tilemaps work in Osnowa [**here**](https://github.com/azsdaja/Osn
 
 <img src="https://github.com/azsdaja/Osnowa/raw/master/Docs/LookingAround/Screenshot_8.png"/>
 
-* **GameGrid** also contains **Entities**, which is a root of all GameObjects represeting entities in the game. 
+* **GameGrid** also contains **Entities**, which is a root of all GameObjects represeting Entitas actors in the game. 
 
 <img src="https://github.com/azsdaja/Osnowa/raw/master/Docs/LookingAround/Screenshot_9.png"/>
 
-Have a look at **Player** object that should be at the top. It has EntityViewBehaviour and `EntityUiPresenter` components which are used for managing the Unity side of the entity. It also has **Visuals** child object which is used for displaying actor's sprite (**Body**) and UI.
+Have a look at **Player** object that should be at the top. It has `EntityViewBehaviour` and `EntityUiPresenter` components which are used for managing the Unity side of the entity. It also has **Visuals** child object which is used for displaying actor's sprite (**Body**) and UI.
 * There is also a **Game** object collecting **Entity_number** objects that represent Entitas side of the entities. Click at Entity_0 which is the player entity (you can also just click the player with left mouse button in the Game window). 
 
 <img src="https://github.com/azsdaja/Osnowa/raw/master/Docs/LookingAround/Screenshot_10.png"/>
+
+[**More about entities concept and ECS here**](https://github.com/azsdaja/Osnowa/wiki/ECS).  
 
 In Unity inspector you can see all Entitas components attached to the player. Here is a description of some of them:
 * Energy is used by Osnowa to give initiative (a turn) to entities. Basically, if an entity has more than 1.0 energy, it will be able to perform an action. Each action costs some energy, typically 1.0. After all entities capable of making actions have performed their turns, their Energy grows by EnergyGainPerSegment value (typically 1.0).
@@ -71,12 +73,12 @@ In Unity inspector you can see all Entitas components attached to the player. He
 * Recipee - the name of the recipee used to create the entity. More about entity generation soon.
 * Team (work in progress) - entities having different teams may be hostile for each other.
 * Inventory (work in progress)
-* BlockingPosition - when an entity has this component and is moved in any way, it shouldn't occupy a position where there is already another entity with BlockingPosition.
+* BlockingPosition - work in progress; the desired behaviour is such: when an entity has this component and is tries to move, it shouldn't occupy a position where there is already another entity with BlockingPosition.
 
 ### 6. If you still haven't moved your character around, do it now with arrows or numpad. 
-* Notice that your field of view changes. High tiles like trees transform themselves to shorter variants if you come closer. Other entites disappear if they are no longer on visible positions. All of that is managed by TilePresenter using field of view calculated by BasicFovCalculator.
-* If you try to step on trees, rocks or water, you character just bumps. This animation is using Unity's animation components. From code point of view, when you have an entity (`GameEntity`), you can use its `ViewComponent` which has `IViewController` interface implemented by `EntityViewBehaviour` in Unity as a gateway for affect the presentation part of the entity, for example to play an animation.
-* spada nakarmienie, działają systemy — wytłumacz jak i napisz obok w skrócie jak działa Entitas.
+* Each you move is a single "action". Different actions have classes deriving from `GameAction` and contain some logic.
+* Notice that your field of view changes. High tiles like trees transform themselves to shorter variants if you come closer. Other entites disappear if they are no longer on visible positions. All of that is managed by `TilePresenter` using field of view calculated by BasicFovCalculator.
+* If you try to step on trees, rocks or water, you character just bumps. Technically, `JustMoveAction` is using `IGrid` interface to find out if the target position is walkable. Based on that, it plays proper animation and changes or doesn't change the player's Position component. The bump animation is using Unity's animation-related components. From code point of view, to play an animation for a (`GameEntity`), you can use its `ViewComponent` which has `IViewController` interface implemented by `EntityViewBehaviour`. The latter acts as a Unity gateway for affecting the presentation part of the entity, for example to play an animation.
 * Try to attack another actor (just try to walk on it).  
 <img src="https://github.com/azsdaja/Osnowa/raw/master/Docs/LookingAround/Screenshot_11.png"/>  
 
