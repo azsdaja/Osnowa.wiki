@@ -6,7 +6,9 @@ Notation:
 some asset —> a file you can find in the project explorer in Unity; can be previewed and edited in Unity's Inspector window
 
 ### 1. Open the project in Unity and open the solution in your favorite code editor.
-You can almost an empty scene, just with a little sample of a tilemap.
+- when opened for first time, it'll take a while for Unity to import and compile stuff
+- after it's done, open the scene named Scene in Assets folder. 
+- you can see almost an empty scene, just with a little sample of a tilemap.
 
 ### 2. Run the game from Unity.
 Now **GameScreensInitializer** enables the **NewGameScreen** with the initial menu. The latter object contains **MapGenerator**.
