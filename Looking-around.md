@@ -76,6 +76,7 @@ In Unity inspector you can see all Entitas components attached to the player. He
 * BlockingPosition - work in progress; the desired behaviour is such: when an entity has this component and is tries to move, it shouldn't occupy a position where there is already another entity with BlockingPosition.
 
 ### 6. If you still haven't moved your character around, do it now with arrows or numpad. 
+* You can use mouse scroll for zooming.
 * Each you move is a single "action". Different actions have classes deriving from `GameAction` and contain some logic.
 * Notice that your field of view changes. High tiles like trees transform themselves to shorter variants if you come closer. Other entites disappear if they are no longer on visible positions. All of that is managed by `TilePresenter` using field of view calculated by BasicFovCalculator.
 * If you try to step on trees, rocks or water, you character just bumps. Technically, `JustMoveAction` is using `IGrid` interface to find out if the target position is walkable. Based on that, it plays proper animation and changes or doesn't change the player's Position component. The bump animation is using Unity's animation-related components. From code point of view, to play an animation for a (`GameEntity`), you can use its `ViewComponent` which has `IViewController` interface implemented by `EntityViewBehaviour`. The latter acts as a Unity gateway for affecting the presentation part of the entity, for example to play an animation.
