@@ -1,4 +1,4 @@
-**This tutorial assumes basic knowledge of Unity engine and editor. You can follow it to get familiar with basic concepts of Osnowa, its code and the template game. While following it you're encouraged to have a look at code of classes that are mentioned.**
+**This tutorial assumes basic knowledge of Unity engine and editor. You can follow it to get familiar with basic concepts of Osnowa, its code and the template game. While following it you're encouraged to have a look at code of classes that are mentioned.** Just keep in mind you can spot undocumented or unfinished features since this project is in intensive development.
 
 Notation:  
 **something** —> a Unity game object, can be found in the scene hierarchy  
