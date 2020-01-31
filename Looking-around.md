@@ -18,7 +18,7 @@ In WorldGeneratorConfig asset you can modify the map size. Values that make most
 
 <img src="https://github.com/azsdaja/Osnowa/raw/master/Docs/LookingAround/Screenshot_4.png" width=80%/>
 
-What happens behind the scenes? You can see **MapGenerator** has dependent objects that are responsible for each step of map generation. The generators are run in given order. Each of them uses `ValueMap` object which basically is a wrapper around a two-dimensional `float` array, usually using value between 0.0 and 1.0. The generators use some data from `ValueMap`s from previous stages to fill their own `ValueMap`s. `ValueMap`s are used only for map generation process. The meaningful data from them is then moved to other classes that Osnowa is using in runtime. Here they maps in creation order:
+What happens behind the scenes? You can see **MapGenerator** has dependent objects that are responsible for each step of map generation. The generators are run in order determined by their position on the list. Each of them uses `ValueMap` object which basically is a wrapper around a two-dimensional `float` array, usually using values between 0.0 and 1.0. For example for **HeightMap** the values indicate height and for **VegetationMap** they contain IDs of plants. The generators use some data from `ValueMap`s from previous stages to fill their own `ValueMap`s. `ValueMap`s are used only for map generation process. The meaningful data from them is then transformed to some properties of `OsnowaContext` that Osnowa is using in runtime. Here are maps in creation order:
  - **HeightMap**. It uses Perlin noise to create a sensible height map. You can play around with InitialHeightIngredientConfig and change the parameters. ValueToColor gradient let you modify the color depending on height. It calculates the value of `SeaLevel` in `IExampleContext` based on the land ratio defined in the config.
  - **WaterMap**. Based on the `SeaLevel`, it puts water tiles on positions that are below it. Keep in mind that "Putting tiles" is not about laying visible Unity tiles on the grid. During map generation the generators just fill two-dimensional arrays of positions with tile IDs. Real tiles will be generated when the player hits the Start button.
  - **SoilMap**. It just puts sand or soil tiles on the land based on the height above sea level.
@@ -27,7 +27,7 @@ What happens behind the scenes? You can see **MapGenerator** has dependent objec
     - then for a few iterations a score is calculated for each plant; if it's less than its `ScoreToDie` value, the plant dies, optionally leaving another plant in its place; if it's more than `ScoreToSpreadSeeds`, duplicates of the plant are spread around its vicinity,
     - the score of each plant can be affected be several factors configured in its asset: soil type, height, amount of other plants in vicinity
     Rocks are also generated as "plants" and the effect is fine :)
- - **WalkabilityMap**. It just assigns 1 walkability for ground positions and 0 for non-ground positions. It doesn't matter much because later the walkability will be recalculated basing on tiles. But you can modify the code to assign non-binary walkability, which can be useful for further stages. If you have varying walkability, you can for example create twisty roads by running SpatialAStar algorithm by `Pathfinder` class.
+ - **WalkabilityMap**. It just assigns 1 walkability for ground positions and 0 for non-ground positions. At the moment it doesn't matter because later the walkability will be recalculated basing on tiles. But you can modify the code to assign non-binary walkability, which can be useful for further stages. If you have varying walkability, you can for example create twisty roads by running SpatialAStar algorithm by `Pathfinder` class.
  - **BuildingMap**. It's work in progress. It's meant to generate some buildings around the map and place their tiles on it.
 
 [**More about how tilemaps work in Osnowa here**](https://github.com/azsdaja/Osnowa/wiki/Tiles).
@@ -38,9 +38,9 @@ What happens behind the scenes? You can see **MapGenerator** has dependent objec
 
 <img src="https://github.com/azsdaja/Osnowa/raw/master/Docs/LookingAround/Screenshot_6.png"/>
 
-* WorldActorFiller class was used to populate the world with the player and other actors. More about entity generation will be added to the docs soon.
-* TilemapGenerator used `TileMatricesByLayer` object in `OsnowaContext` filled by the map generators to create and present actual Unity tiles. 
-* Then the **MenuMapGenerator** deactivated itself revealing the created map and activated some UI objects.
+* `WorldActorFiller` class was used to populate the world with the player and other actors. More about entity generation will be added to the docs soon.
+* `TilemapGenerator` used `TileMatricesByLayer` object in `OsnowaContext` previously filled by the map generators to create and present actual Unity tiles. 
+* Then the **MenuMapGenerator**'s disabled itself by its script (revealing the created map) and activated some UI objects.
 
 ### 5. Here's an explanation of some game elements you can see:
 
