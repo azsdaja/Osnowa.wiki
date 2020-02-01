@@ -10,7 +10,7 @@ some asset —> a file you can find in the project explorer in Unity; can be pre
 - after it's done, open the scene named Scene in Assets folder. 
 - you can see almost an empty scene, just with a little sample of a tilemap.
 
-### 2. Run the game from Unity.
+### 2. Click the play button.
 Now **GameScreensInitializer** enables the **NewGameScreen** with the initial menu. The latter object contains **MapGenerator**.
 
 <img src="https://github.com/azsdaja/Osnowa/raw/master/Docs/LookingAround/Screenshot_2.png" width=80%/>
