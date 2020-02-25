@@ -98,6 +98,6 @@ Entitas systems are organised into `Feature` classes:
 # Creating your own components
 
 * In .../Osnowa.Example/ECS create a folder for your feature. Inside create a class deriving from `IComponent` and add fields or properties with your data.
-* Make sure your code compiles and run Entitas code generator (Jenny) in Unity:  
+* Make sure your code compiles and run Entitas code generator (Jenny) in Unity like below. In case of first usage of Jenny, you may need to auto-import its plugins by clicking **Tools -> Jenny -> Preferences... -> Auto-import**.
 ![generate component](https://github.com/azsdaja/Osnowa/raw/master/Docs/ECS/GenerateComponent.png)  
 * In Assets/Scripts/Generated/Components should appear a new file with a partial GameEntity class for your component.
